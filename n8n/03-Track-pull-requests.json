@@ -1,0 +1,286 @@
+{
+  "name": "03-Track-pull-requests",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "511a282e-c812-402a-b2a3-8b1c36552c9e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getPullRequests",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "limit": 1,
+        "getRepositoryPullRequestsFilters": {
+          "state": "open"
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c3f8c78a-9e9f-4b07-9932-c4a601f178b8",
+      "name": "Get pull requests of a repository",
+      "webhookId": "0909de29-1623-48f5-93dc-c1091b7228e6",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "issueNumber": "={{ $json.head.ref.replace('issue-', '') }}",
+        "editFields": {
+          "labels": [
+            {
+              "label": "Your QA"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ddc6bcf4-d325-478b-9141-057a45acf320",
+      "name": "Edit an issue",
+      "webhookId": "c103a6cd-fa13-4fcd-b869-64673e199bf3",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "operation": "getPullRequests",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "limit": 5,
+        "getRepositoryPullRequestsFilters": {
+          "state": "closed"
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        160,
+        -192
+      ],
+      "id": "ef0c1529-941a-450d-ae31-e17a4345da88",
+      "name": "Get pull requests of a repository1",
+      "webhookId": "85c3744e-15df-4046-880a-91bb3b6dc501",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "de584849-8efd-44f0-895e-1cf515d0e2c5",
+              "leftValue": "={{ $json.merged_at }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        384,
+        -192
+      ],
+      "id": "e47c03fb-5363-4905-8a0f-aa54b02dd37a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "issueNumber": "={{ $json.head.ref.replace('issue-', '') }}",
+        "editFields": {
+          "labels": [
+            {
+              "label": "Done"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        -288
+      ],
+      "id": "289ed044-a86c-4241-96c8-5f862f7d533b",
+      "name": "Edit an issue1",
+      "webhookId": "e9122b25-7c98-445b-b9d5-cc926c0546b9",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get pull requests of a repository",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get pull requests of a repository1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get pull requests of a repository": {
+      "main": [
+        [
+          {
+            "node": "Edit an issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get pull requests of a repository1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit an issue1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6828a2dd-d65f-4eee-975b-5ec0d25529fb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85a7bd7e1a51927a994630f57ef3a0cb602a5b236b5537edd871c8715309e507"
+  },
+  "nodeGroups": [],
+  "id": "4OtsW2qkmmr0Ezms",
+  "tags": []
+}
