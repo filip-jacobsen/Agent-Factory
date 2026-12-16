@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Question</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="quiz-card" aria-labelledby="question-text">
+      <p class="quiz-eyebrow">Knowledge Check</p>
+      <h1 id="question-text" class="question"></h1>
+
+      <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
