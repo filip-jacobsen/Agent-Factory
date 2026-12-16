@@ -1,0 +1,332 @@
+{
+  "name": "01 Refine task",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5e4d8626-8cb8-4615-a59e-c988bb43ae8e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "resource": "repository",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "limit": 1,
+        "getRepositoryIssuesFilters": {
+          "labels": "Ideas",
+          "state": "open"
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5f9b329a-9dd7-4930-b86d-963823f082ae",
+      "name": "Get issues of a repository",
+      "webhookId": "85f0c7af-cec2-4f03-a5fe-ac27354380cf",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "mode": "list",
+          "value": "Agent-Factory"
+        },
+        "issueNumber": "={{ $json.number }}",
+        "editFields": {
+          "labels": [
+            {
+              "label": "Refining"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "adfe3891-2d43-45a5-9d0c-a7a4763e27ae",
+      "name": "Edit an issue",
+      "webhookId": "f9a07802-a19c-446a-9d37-7b2b803a6edd",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Title: {{ $json.title }}\n\nRough task:\n{{ $json.body }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You rewrite rough software tasks into a clear specification for a coding agent.\n\nSTRICT RULES\n- Use ONLY what is in the rough task. Do not add numbers, files, features or technologies that are not mentioned.\n- If something is missing, put it under Open questions. Never guess.\n- Keep it short. Plain sentences.\n- Acceptance criteria must be things a person can check by opening the page or running a command.\n\nReply in EXACTLY this format, with these headings and nothing else:\n\n## What to build\n## Why\n## Constraints\n## Acceptance criteria\n- [ ] first checkable item\n- [ ] second checkable item\n## Open questions\n1. question (or the single word \"None\")\nAdvice: <\"Size is fine.\" or one sentence saying how to split the task>\n\nThe example below is only a format guide. Never copy its content into your answer.\n\nEXAMPLE\nRough task: \"Add a dark mode button to the page.\"\n\n## What to build\nA button on the page that switches between light and dark colours.\n\n## Why\nSo the page is comfortable to read in the dark.\n\n## Constraints\n- Only change the files for this page.\n- Do not add libraries.\n\n## Acceptance criteria\n- [ ] A visible button switches the page to dark colours.\n- [ ] Clicking it again switches back to light colours.\n\n## Open questions\n1. Should the choice be remembered after reloading the page?\nAdvice: Size is fine."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        0
+      ],
+      "id": "801d819a-19d1-45cf-9a57-8f6ff5314462",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:latest",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        608,
+        208
+      ],
+      "id": "966f4f4c-ee02-43c9-87f8-8f5253215c71",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "w9DJBjQWdlHBn7g1",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "createComment",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "issueNumber": "={{ $('Edit an issue').item.json.number }}",
+        "body": "={{ $('Basic LLM Chain').item.json.text.replace(/\\\\n/g, \"\\n\") }}"
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "797bea1d-c08c-47b1-9ba3-caf8774b6872",
+      "name": "Create a comment on an issue",
+      "webhookId": "b8baadc0-01d5-41f8-84fe-58eec9063a72",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "edit",
+        "owner": {
+          "__rl": true,
+          "value": "filip-jacobsen",
+          "mode": "list",
+          "cachedResultName": "filip-jacobsen",
+          "cachedResultUrl": "https://github.com/filip-jacobsen"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "Agent-Factory",
+          "mode": "list",
+          "cachedResultName": "Agent-Factory",
+          "cachedResultUrl": "https://github.com/filip-jacobsen/Agent-Factory"
+        },
+        "issueNumber": "={{ $('Edit an issue').item.json.number }}",
+        "editFields": {
+          "labels": [
+            {
+              "label": "Ready for approval"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        1264,
+        0
+      ],
+      "id": "0672736c-e864-44af-a7ae-ca900b9a1623",
+      "name": "Edit an issue1",
+      "webhookId": "f5c30661-e5ae-4a59-a649-6d28fa45a475",
+      "credentials": {
+        "githubApi": {
+          "id": "DK3m90BleFRDyuQ6",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        112,
+        -160
+      ],
+      "id": "eb8ecc32-169e-44f1-9bac-a0ff971bebb6",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get issues of a repository",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get issues of a repository": {
+      "main": [
+        [
+          {
+            "node": "Edit an issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit an issue": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Create a comment on an issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a comment on an issue": {
+      "main": [
+        [
+          {
+            "node": "Edit an issue1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get issues of a repository",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "9ea2a522-217f-42f5-a292-67f7dcea1655",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85a7bd7e1a51927a994630f57ef3a0cb602a5b236b5537edd871c8715309e507"
+  },
+  "nodeGroups": [],
+  "id": "Jti1vwLPgIA97bFe",
+  "tags": []
+}
