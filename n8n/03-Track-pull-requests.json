@@ -198,7 +198,8 @@
             {
               "label": "Done"
             }
-          ]
+          ],
+          "state": "closed"
         }
       },
       "type": "n8n-nodes-base.github",
@@ -268,14 +269,19 @@
           }
         ]
       ]
+    },
+    "Edit an issue1": {
+      "main": [
+        []
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "6828a2dd-d65f-4eee-975b-5ec0d25529fb",
+  "versionId": "d30ee80d-7be6-46d9-a02c-1fa0bdea3431",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "85a7bd7e1a51927a994630f57ef3a0cb602a5b236b5537edd871c8715309e507"

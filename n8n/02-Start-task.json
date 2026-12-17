@@ -42,7 +42,9 @@
         "getRepositoryIssuesFilters": {
           "creator": "filip-jacobsen",
           "labels": "Approved",
-          "state": "open"
+          "state": "open",
+          "sort": "created",
+          "direction": "asc"
         }
       },
       "type": "n8n-nodes-base.github",
@@ -129,12 +131,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "af422fd5-1f88-4cfd-a2fc-5d6816b3da4b",
+  "versionId": "41bdd54f-73a9-4b64-aecf-2e97f364342f",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "85a7bd7e1a51927a994630f57ef3a0cb602a5b236b5537edd871c8715309e507"

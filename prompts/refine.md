@@ -6,8 +6,6 @@ STRICT RULES
 - Keep it short. Plain sentences.
 - Acceptance criteria must be things a person can check by opening the page or running a command.
 
-The example below is only a format guide. Never copy its content into your answer.
-
 Reply in EXACTLY this format, with these headings and nothing else:
 
 ## What to build
@@ -19,6 +17,8 @@ Reply in EXACTLY this format, with these headings and nothing else:
 ## Open questions
 1. question (or the single word "None")
 Advice: <"Size is fine." or one sentence saying how to split the task>
+
+The example below is only a format guide. Never copy its content into your answer.
 
 EXAMPLE
 Rough task: "Add a dark mode button to the page."
