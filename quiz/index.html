@@ -13,6 +13,12 @@
         <p id="status-message" class="status-message">Loading questions...</p>
       </section>
 
+      <section id="category-screen" aria-labelledby="category-title" hidden>
+        <p class="quiz-eyebrow">Knowledge Check</p>
+        <h1 id="category-title" class="question">Choose a Category</h1>
+        <div id="category-list" class="category-list" role="group" aria-label="Quiz categories"></div>
+      </section>
+
       <section id="quiz-screen" aria-labelledby="question-text" hidden>
         <div class="quiz-meta">
           <span id="progress-text" class="quiz-eyebrow">Question 1 of 15</span>
@@ -31,7 +37,11 @@
         <p class="quiz-eyebrow">Quiz Complete</p>
         <h1 id="results-title" class="question">Your Results</h1>
         <p id="final-score" class="final-score"></p>
-        <button id="restart-btn" type="button" class="primary-btn">Play Again</button>
+        <p id="category-best" class="category-best"></p>
+        <div class="results-actions">
+          <button id="restart-btn" type="button" class="primary-btn">Play Again</button>
+          <button id="categories-btn" type="button" class="secondary-btn">Choose Category</button>
+        </div>
       </section>
     </main>
 
