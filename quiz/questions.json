@@ -386,5 +386,102 @@
       "correctIndex": 2,
       "difficulty": "hard"
     }
+  ],
+  "Sports": [
+    {
+      "prompt": "How many players are on the field for one soccer team during a standard match?",
+      "options": ["9", "10", "11", "12"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "In which sport is the term 'slam dunk' used?",
+      "options": ["Tennis", "Basketball", "Baseball", "Golf"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "How many points is a touchdown worth in American football before the extra-point attempt?",
+      "options": ["3", "6", "7", "2"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which sport uses a shuttlecock?",
+      "options": ["Squash", "Table tennis", "Badminton", "Volleyball"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "How often are the Summer Olympic Games normally held?",
+      "options": ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which country has won the most FIFA Men's World Cup titles?",
+      "options": ["Germany", "Argentina", "Brazil", "Italy"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "In tennis, what is the score called when both players reach 40–40?",
+      "options": ["Love", "Advantage", "Deuce", "Let"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "What is the standard distance of a marathon?",
+      "options": ["38.5 kilometers", "40.0 kilometers", "42.195 kilometers", "45.0 kilometers"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which Grand Slam tennis tournament is played on grass courts?",
+      "options": ["French Open", "US Open", "Wimbledon", "Australian Open"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "In baseball, how many strikes make an out?",
+      "options": ["2", "3", "4", "5"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Who was the first gymnast in Olympic history to score a perfect 10.0?",
+      "options": ["Olga Korbut", "Nadia Comăneci", "Larisa Latynina", "Mary Lou Retton"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "In Formula 1, what does a black flag with an orange circle mean?",
+      "options": [
+        "Driver is disqualified immediately",
+        "Car has a mechanical problem and must pit",
+        "Last lap of the race",
+        "Track surface is slippery"
+      ],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which NBA player holds the record for the most points scored in a single regular-season game (100 points)?",
+      "options": ["Kobe Bryant", "Michael Jordan", "Wilt Chamberlain", "Kareem Abdul-Jabbar"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "In cricket, how many balls are in a standard over?",
+      "options": ["4", "5", "6", "8"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which country hosted the first modern Olympic Games in 1896?",
+      "options": ["France", "Greece", "United Kingdom", "United States"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    }
   ]
 }
