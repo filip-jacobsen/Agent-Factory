@@ -1,40 +1,39 @@
-const QUESTION = {
-  prompt: "Which planet in our solar system is known as the Red Planet?",
-  options: ["Venus", "Mars", "Jupiter", "Saturn"],
-  correctIndex: 1,
-};
-
 const OPTION_LABELS = ["A", "B", "C", "D"];
 
-const startScreenEl = document.getElementById("start-screen");
+const statusScreenEl = document.getElementById("status-screen");
+const statusMessageEl = document.getElementById("status-message");
 const quizScreenEl = document.getElementById("quiz-screen");
-const highScoreEl = document.getElementById("high-score");
-const startBtn = document.getElementById("start-btn");
-const playAgainBtn = document.getElementById("play-again-btn");
+const resultsScreenEl = document.getElementById("results-screen");
+const progressTextEl = document.getElementById("progress-text");
+const scoreTextEl = document.getElementById("score-text");
 const questionEl = document.getElementById("question-text");
 const answersEl = document.getElementById("answers");
 const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("next-btn");
+const finalScoreEl = document.getElementById("final-score");
+const restartBtn = document.getElementById("restart-btn");
 
-let highScore = 0;
+let questions = [];
+let currentIndex = 0;
+let score = 0;
 let hasAnswered = false;
 
-function updateHighScore(score) {
-  const normalizedScore = Math.trunc(score);
-  if (normalizedScore > highScore) {
-    highScore = normalizedScore;
-  }
-  highScoreEl.textContent = `High Score: ${highScore}`;
-}
+function renderQuestion() {
+  const currentQuestion = questions[currentIndex];
+  hasAnswered = false;
 
-function renderQuiz() {
-  questionEl.textContent = QUESTION.prompt;
+  progressTextEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+  scoreTextEl.textContent = `Score: ${score}`;
+  questionEl.textContent = currentQuestion.prompt;
+
   answersEl.replaceChildren();
   feedbackEl.textContent = "";
   feedbackEl.className = "feedback";
-  playAgainBtn.hidden = true;
-  hasAnswered = false;
+  nextBtn.hidden = true;
+  nextBtn.textContent =
+    currentIndex === questions.length - 1 ? "See Results" : "Next Question";
 
-  QUESTION.options.forEach((optionText, index) => {
+  currentQuestion.options.forEach((optionText, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "answer-btn";
@@ -54,49 +53,84 @@ function renderQuiz() {
   });
 }
 
-function startQuiz() {
-  startScreenEl.hidden = true;
-  quizScreenEl.hidden = false;
-  renderQuiz();
-}
-
-function showStartScreen() {
-  quizScreenEl.hidden = true;
-  startScreenEl.hidden = false;
-}
-
 function handleAnswer(selectedIndex) {
   if (hasAnswered) {
     return;
   }
   hasAnswered = true;
 
+  const currentQuestion = questions[currentIndex];
   const buttons = answersEl.querySelectorAll(".answer-btn");
   buttons.forEach((button) => {
     button.disabled = true;
   });
 
-  const correctButton = buttons[QUESTION.correctIndex];
+  const correctButton = buttons[currentQuestion.correctIndex];
   correctButton.classList.add("correct");
 
-  const isCorrect = selectedIndex === QUESTION.correctIndex;
-  const score = isCorrect ? 1 : 0;
-  updateHighScore(score);
-
+  const isCorrect = selectedIndex === currentQuestion.correctIndex;
   if (isCorrect) {
+    score += 1;
+    scoreTextEl.textContent = `Score: ${score}`;
     feedbackEl.textContent = "Correct!";
     feedbackEl.className = "feedback correct";
   } else {
     buttons[selectedIndex].classList.add("incorrect");
-    const correctLabel = OPTION_LABELS[QUESTION.correctIndex];
-    const correctOption = QUESTION.options[QUESTION.correctIndex];
+    const correctLabel = OPTION_LABELS[currentQuestion.correctIndex];
+    const correctOption = currentQuestion.options[currentQuestion.correctIndex];
     feedbackEl.textContent = `Incorrect. The correct answer is ${correctLabel}: ${correctOption}.`;
     feedbackEl.className = "feedback incorrect";
   }
 
-  playAgainBtn.hidden = false;
+  nextBtn.hidden = false;
 }
 
-startBtn.addEventListener("click", startQuiz);
-playAgainBtn.addEventListener("click", showStartScreen);
-updateHighScore(0);
+function showResults() {
+  quizScreenEl.hidden = true;
+  resultsScreenEl.hidden = false;
+  finalScoreEl.textContent = `You scored ${score} out of ${questions.length}.`;
+}
+
+function handleNext() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex += 1;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  resultsScreenEl.hidden = true;
+  quizScreenEl.hidden = false;
+  renderQuestion();
+}
+
+async function loadQuestions() {
+  try {
+    const response = await fetch("./questions.json");
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error("questions.json must contain a non-empty array.");
+    }
+
+    questions = data;
+    statusScreenEl.hidden = true;
+    quizScreenEl.hidden = false;
+    renderQuestion();
+  } catch (error) {
+    statusMessageEl.textContent =
+      "Could not load questions.json. Serve the quiz/ folder over HTTP (for example: python -m http.server) and reload.";
+    statusMessageEl.classList.add("error");
+  }
+}
+
+nextBtn.addEventListener("click", handleNext);
+restartBtn.addEventListener("click", restartQuiz);
+loadQuestions();

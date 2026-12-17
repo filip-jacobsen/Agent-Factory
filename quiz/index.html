@@ -3,26 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quiz Question</title>
+    <title>Quiz</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="quiz-card">
-      <section id="start-screen" aria-labelledby="start-title">
+      <section id="status-screen" aria-live="polite">
         <p class="quiz-eyebrow">Knowledge Check</p>
-        <h1 id="start-title" class="question">Ready to test your knowledge?</h1>
-        <p id="high-score" class="high-score">High Score: 0</p>
-        <button id="start-btn" type="button" class="primary-btn">Start Quiz</button>
+        <p id="status-message" class="status-message">Loading questions...</p>
       </section>
 
       <section id="quiz-screen" aria-labelledby="question-text" hidden>
-        <p class="quiz-eyebrow">Knowledge Check</p>
+        <div class="quiz-meta">
+          <span id="progress-text" class="quiz-eyebrow">Question 1 of 15</span>
+          <span id="score-text" class="quiz-score">Score: 0</span>
+        </div>
+
         <h1 id="question-text" class="question"></h1>
 
         <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
 
         <p id="feedback" class="feedback" aria-live="polite"></p>
-        <button id="play-again-btn" type="button" class="primary-btn" hidden>Play Again</button>
+        <button id="next-btn" type="button" class="primary-btn" hidden>Next Question</button>
+      </section>
+
+      <section id="results-screen" aria-labelledby="results-title" hidden>
+        <p class="quiz-eyebrow">Quiz Complete</p>
+        <h1 id="results-title" class="question">Your Results</h1>
+        <p id="final-score" class="final-score"></p>
+        <button id="restart-btn" type="button" class="primary-btn">Play Again</button>
       </section>
     </main>
 
