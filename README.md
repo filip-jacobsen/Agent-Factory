@@ -39,5 +39,5 @@ Tight specs with objective criteria were cheapest (#14, 4%). Whole-app rewrites,
 - **Agent answers open questions itself:** it chose defaults for unclassified difficulty and for categories with fewer than 15 questions instead of asking.
 - **Scope overlap:** the agent built features from other issues (score, results, start screen, best scores). Task boundaries need to be stated in the issue itself.
 - **Branching:** agents sometimes branch from the previous issue branch (issue-14 from issue-12). I check the PR "Files changed" tab before merging.
-- **Running mode:** workflows were run manually, step by step, to control the pace and save quota. [Add if I publish them for the demo.]
+- **Running mode:** workflows were run manually, step by step, to control the pace and save quota. However as the process began to work more smoothly, all 3 N8N workflows were published and thereby running on schedule triggers, each 2 minutes it would activate the workflow, so far its run 68 times, with no failures.
  
