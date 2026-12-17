@@ -1,6 +1,12 @@
 const OPTION_LABELS = ["A", "B", "C", "D"];
 const DIFFICULTY_ORDER = ["easy", "medium", "hard"];
 const QUESTIONS_PER_TIER = 5;
+const POINTS_BY_DIFFICULTY = {
+  easy: 1,
+  medium: 2,
+  hard: 3,
+};
+const DEFAULT_POINTS = 1;
 
 const statusScreenEl = document.getElementById("status-screen");
 const statusMessageEl = document.getElementById("status-message");
@@ -9,6 +15,7 @@ const categoryListEl = document.getElementById("category-list");
 const quizScreenEl = document.getElementById("quiz-screen");
 const resultsScreenEl = document.getElementById("results-screen");
 const progressTextEl = document.getElementById("progress-text");
+const difficultyBadgeEl = document.getElementById("difficulty-badge");
 const scoreTextEl = document.getElementById("score-text");
 const questionEl = document.getElementById("question-text");
 const answersEl = document.getElementById("answers");
@@ -35,6 +42,31 @@ function shuffle(items) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function getPointsForQuestion(question) {
+  const difficulty =
+    typeof question?.difficulty === "string"
+      ? question.difficulty.toLowerCase()
+      : "";
+  return POINTS_BY_DIFFICULTY[difficulty] ?? DEFAULT_POINTS;
+}
+
+function getMaxPossibleScore(questionList) {
+  return questionList.reduce((sum, question) => sum + getPointsForQuestion(question), 0);
+}
+
+function formatDifficultyLabel(question) {
+  const points = getPointsForQuestion(question);
+  const unit = points === 1 ? "pt" : "pts";
+  const raw =
+    typeof question?.difficulty === "string"
+      ? question.difficulty.toLowerCase()
+      : "";
+  const label = POINTS_BY_DIFFICULTY[raw]
+    ? raw.charAt(0).toUpperCase() + raw.slice(1)
+    : "Standard";
+  return `${label} · ${points} ${unit}`;
 }
 
 function selectQuestionsForCategory(pool) {
@@ -92,6 +124,14 @@ function renderQuestion() {
   hasAnswered = false;
 
   progressTextEl.textContent = `${activeCategory} · Question ${currentIndex + 1} of ${activeQuestions.length}`;
+  difficultyBadgeEl.textContent = formatDifficultyLabel(currentQuestion);
+  const difficultyTier =
+    typeof currentQuestion.difficulty === "string"
+      ? currentQuestion.difficulty.toLowerCase()
+      : "";
+  difficultyBadgeEl.className = POINTS_BY_DIFFICULTY[difficultyTier]
+    ? `difficulty-badge ${difficultyTier}`
+    : "difficulty-badge";
   scoreTextEl.textContent = `Score: ${score}`;
   questionEl.textContent = currentQuestion.prompt;
 
@@ -139,9 +179,10 @@ function handleAnswer(selectedIndex) {
 
   const isCorrect = selectedIndex === currentQuestion.correctIndex;
   if (isCorrect) {
-    score += 1;
+    const points = getPointsForQuestion(currentQuestion);
+    score += points;
     scoreTextEl.textContent = `Score: ${score}`;
-    feedbackEl.textContent = "Correct!";
+    feedbackEl.textContent = `Correct! +${points} ${points === 1 ? "pt" : "pts"}`;
     feedbackEl.className = "feedback correct";
   } else {
     buttons[selectedIndex].classList.add("incorrect");
@@ -155,19 +196,20 @@ function handleAnswer(selectedIndex) {
 }
 
 function showResults() {
+  const maxScore = getMaxPossibleScore(activeQuestions);
   const previousBest = categoryScores[activeCategory]?.best ?? 0;
   const best = Math.max(previousBest, score);
   categoryScores[activeCategory] = {
     best,
     last: score,
-    total: activeQuestions.length,
+    total: maxScore,
   };
 
   quizScreenEl.hidden = true;
   resultsScreenEl.hidden = false;
   resultsTitleEl.textContent = `${activeCategory} Results`;
-  finalScoreEl.textContent = `You scored ${score} out of ${activeQuestions.length}.`;
-  categoryBestEl.textContent = `Best score for ${activeCategory}: ${best} / ${activeQuestions.length}`;
+  finalScoreEl.textContent = `You scored ${score} out of ${maxScore} points.`;
+  categoryBestEl.textContent = `Best score for ${activeCategory}: ${best} / ${maxScore}`;
 }
 
 function handleNext() {

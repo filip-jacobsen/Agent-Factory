@@ -60,6 +60,38 @@ body {
   margin: 0;
 }
 
+.quiz-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.difficulty-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: var(--text);
+}
+
+.difficulty-badge.easy {
+  background: var(--correct-bg);
+  color: var(--correct-text);
+}
+
+.difficulty-badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.difficulty-badge.hard {
+  background: var(--incorrect-bg);
+  color: var(--incorrect-text);
+}
+
 .quiz-score {
   font-size: 0.875rem;
   font-weight: 700;
