@@ -6,14 +6,33 @@ const QUESTION = {
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 
+const startScreenEl = document.getElementById("start-screen");
+const quizScreenEl = document.getElementById("quiz-screen");
+const highScoreEl = document.getElementById("high-score");
+const startBtn = document.getElementById("start-btn");
+const playAgainBtn = document.getElementById("play-again-btn");
 const questionEl = document.getElementById("question-text");
 const answersEl = document.getElementById("answers");
 const feedbackEl = document.getElementById("feedback");
 
+let highScore = 0;
 let hasAnswered = false;
+
+function updateHighScore(score) {
+  const normalizedScore = Math.trunc(score);
+  if (normalizedScore > highScore) {
+    highScore = normalizedScore;
+  }
+  highScoreEl.textContent = `High Score: ${highScore}`;
+}
 
 function renderQuiz() {
   questionEl.textContent = QUESTION.prompt;
+  answersEl.replaceChildren();
+  feedbackEl.textContent = "";
+  feedbackEl.className = "feedback";
+  playAgainBtn.hidden = true;
+  hasAnswered = false;
 
   QUESTION.options.forEach((optionText, index) => {
     const button = document.createElement("button");
@@ -35,6 +54,17 @@ function renderQuiz() {
   });
 }
 
+function startQuiz() {
+  startScreenEl.hidden = true;
+  quizScreenEl.hidden = false;
+  renderQuiz();
+}
+
+function showStartScreen() {
+  quizScreenEl.hidden = true;
+  startScreenEl.hidden = false;
+}
+
 function handleAnswer(selectedIndex) {
   if (hasAnswered) {
     return;
@@ -50,6 +80,9 @@ function handleAnswer(selectedIndex) {
   correctButton.classList.add("correct");
 
   const isCorrect = selectedIndex === QUESTION.correctIndex;
+  const score = isCorrect ? 1 : 0;
+  updateHighScore(score);
+
   if (isCorrect) {
     feedbackEl.textContent = "Correct!";
     feedbackEl.className = "feedback correct";
@@ -60,6 +93,10 @@ function handleAnswer(selectedIndex) {
     feedbackEl.textContent = `Incorrect. The correct answer is ${correctLabel}: ${correctOption}.`;
     feedbackEl.className = "feedback incorrect";
   }
+
+  playAgainBtn.hidden = false;
 }
 
-renderQuiz();
+startBtn.addEventListener("click", startQuiz);
+playAgainBtn.addEventListener("click", showStartScreen);
+updateHighScore(0);
