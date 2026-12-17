@@ -1,17 +1,35 @@
 :root {
-  --bg: #f4f6f9;
+  --bg: #f1f5f9;
+  --bg-accent: #e2e8f0;
   --card-bg: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --border: #d1d5db;
-  --hover-bg: #f9fafb;
-  --focus-ring: #2563eb;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --hover-bg: #f8fafc;
+  --focus-ring: #4f46e5;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
   --correct-bg: #ecfdf5;
   --correct-border: #10b981;
   --correct-text: #065f46;
   --incorrect-bg: #fef2f2;
   --incorrect-border: #ef4444;
   --incorrect-text: #991b1b;
+  --cat-geography-border: #2563eb;
+  --cat-geography-bg: #dbeafe;
+  --cat-geography-hover: #bfdbfe;
+  --cat-sports-border: #ea580c;
+  --cat-sports-bg: #ffedd5;
+  --cat-sports-hover: #fed7aa;
+  --cat-tech-border: #eab308;
+  --cat-tech-bg: #fef9c3;
+  --cat-tech-hover: #fef08a;
+  --cat-history-border: #dc2626;
+  --cat-history-bg: #fee2e2;
+  --cat-history-hover: #fecaca;
+  --cat-science-border: #16a34a;
+  --cat-science-bg: #dcfce7;
+  --cat-science-hover: #bbf7d0;
 }
 
 * {
@@ -25,7 +43,7 @@ body {
   place-items: center;
   padding: 1.5rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg);
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-accent) 100%);
   color: var(--text);
 }
 
@@ -33,10 +51,32 @@ body {
   width: 100%;
   max-width: 34rem;
   background: var(--card-bg);
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
   border-radius: 1rem;
   padding: 2rem;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.1);
+}
+
+.quiz-card[data-category="geography"] {
+  border-top-color: var(--cat-geography-border);
+}
+
+.quiz-card[data-category="sports"] {
+  border-top-color: var(--cat-sports-border);
+}
+
+.quiz-card[data-category="technology"],
+.quiz-card[data-category="tech"] {
+  border-top-color: var(--cat-tech-border);
+}
+
+.quiz-card[data-category="history"] {
+  border-top-color: var(--cat-history-border);
+}
+
+.quiz-card[data-category="science"] {
+  border-top-color: var(--cat-science-border);
 }
 
 .quiz-meta {
@@ -149,6 +189,54 @@ body {
 
 .category-btn {
   justify-content: space-between;
+  border-left-width: 5px;
+}
+
+.category-btn[data-category="geography"] {
+  border-color: var(--cat-geography-border);
+  background-color: var(--cat-geography-bg);
+}
+
+.category-btn[data-category="geography"]:hover {
+  background-color: var(--cat-geography-hover);
+}
+
+.category-btn[data-category="sports"] {
+  border-color: var(--cat-sports-border);
+  background-color: var(--cat-sports-bg);
+}
+
+.category-btn[data-category="sports"]:hover {
+  background-color: var(--cat-sports-hover);
+}
+
+.category-btn[data-category="technology"],
+.category-btn[data-category="tech"] {
+  border-color: var(--cat-tech-border);
+  background-color: var(--cat-tech-bg);
+}
+
+.category-btn[data-category="technology"]:hover,
+.category-btn[data-category="tech"]:hover {
+  background-color: var(--cat-tech-hover);
+}
+
+.category-btn[data-category="history"] {
+  border-color: var(--cat-history-border);
+  background-color: var(--cat-history-bg);
+}
+
+.category-btn[data-category="history"]:hover {
+  background-color: var(--cat-history-hover);
+}
+
+.category-btn[data-category="science"] {
+  border-color: var(--cat-science-border);
+  background-color: var(--cat-science-bg);
+}
+
+.category-btn[data-category="science"]:hover {
+  background-color: var(--cat-science-hover);
 }
 
 .category-name {
@@ -250,7 +338,7 @@ body {
 
 .primary-btn {
   color: #ffffff;
-  background-color: var(--focus-ring);
+  background-color: var(--primary);
   border: none;
 }
 
@@ -261,7 +349,7 @@ body {
 }
 
 .primary-btn:hover {
-  opacity: 0.92;
+  background-color: var(--primary-hover);
 }
 
 .secondary-btn:hover {

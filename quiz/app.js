@@ -8,6 +8,7 @@ const POINTS_BY_DIFFICULTY = {
 };
 const DEFAULT_POINTS = 1;
 
+const quizCardEl = document.querySelector(".quiz-card");
 const statusScreenEl = document.getElementById("status-screen");
 const statusMessageEl = document.getElementById("status-message");
 const categoryScreenEl = document.getElementById("category-screen");
@@ -91,6 +92,7 @@ function renderCategories() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "category-btn";
+    button.dataset.category = categoryName.toLowerCase();
 
     const nameEl = document.createElement("span");
     nameEl.className = "category-name";
@@ -113,6 +115,7 @@ function startCategory(categoryName) {
   currentIndex = 0;
   score = 0;
 
+  quizCardEl.dataset.category = categoryName.toLowerCase();
   categoryScreenEl.hidden = true;
   resultsScreenEl.hidden = true;
   quizScreenEl.hidden = false;
@@ -222,6 +225,7 @@ function handleNext() {
 }
 
 function showCategories() {
+  delete quizCardEl.dataset.category;
   resultsScreenEl.hidden = true;
   quizScreenEl.hidden = true;
   renderCategories();
