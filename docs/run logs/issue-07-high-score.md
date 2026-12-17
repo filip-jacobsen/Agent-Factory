@@ -20,7 +20,7 @@ Keep track of the user's high score and show it on the start screen, updating af
 
 ## Outcome
 - #3 was built on main without #7 merged, so the two PRs changed the same files. I decided to merge #3 first and redo #7 as "Needs #3" on top of the new code.
-- [Fill in: PR closed? #7 redone? new quota?]
+- The pull request for #7 was manually closed so I could start working on a new issue.
 
 ## Findings
 - The scope grew from my answers to the agent's questions, not from the agent alone.
