@@ -16,7 +16,7 @@ Easy 1 point, medium 2, hard 3. Refer to the question setup from #12.
 
 ## My review
 - Code read: scores 1, 2 and 3 and the maximum of 30 are correct.
-- [Fill in: play-test result, PR Files changed shows only the points changes?]
+- Pull request was successfull and issue was safely discarded (Done)
 
 ## Findings
 - Cheapest task of the run: tight spec, objective criteria, no send-back.
