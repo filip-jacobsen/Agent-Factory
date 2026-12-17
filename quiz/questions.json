@@ -1,0 +1,97 @@
+[
+  {
+    "prompt": "Which planet in our solar system is known as the Red Planet?",
+    "options": ["Venus", "Mars", "Jupiter", "Saturn"],
+    "correctIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "prompt": "What is the capital city of Japan?",
+    "options": ["Kyoto", "Osaka", "Tokyo", "Sapporo"],
+    "correctIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "prompt": "Which chemical element has the symbol 'O'?",
+    "options": ["Gold", "Osmium", "Oxygen", "Oganesson"],
+    "correctIndex": 2,
+    "difficulty": "easy"
+  },
+  {
+    "prompt": "Which ocean is the largest on Earth?",
+    "options": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+    "correctIndex": 3,
+    "difficulty": "easy"
+  },
+  {
+    "prompt": "How many sides does a hexagon have?",
+    "options": ["5", "6", "7", "8"],
+    "correctIndex": 1,
+    "difficulty": "easy"
+  },
+  {
+    "prompt": "Which element has the atomic number 79?",
+    "options": ["Silver", "Gold", "Mercury", "Platinum"],
+    "correctIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "prompt": "Which strait separates Europe from Africa at its narrowest point?",
+    "options": ["Bering Strait", "Strait of Hormuz", "Strait of Gibraltar", "Strait of Malacca"],
+    "correctIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "correctIndex": 1,
+    "difficulty": "medium"
+  },
+  {
+    "prompt": "Who wrote the 1949 dystopian novel 'Nineteen Eighty-Four'?",
+    "options": ["Aldous Huxley", "Ray Bradbury", "George Orwell", "H. G. Wells"],
+    "correctIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "prompt": "Which organelle is primarily responsible for producing ATP in eukaryotic cells?",
+    "options": ["Ribosome", "Golgi apparatus", "Mitochondrion", "Lysosome"],
+    "correctIndex": 2,
+    "difficulty": "medium"
+  },
+  {
+    "prompt": "Which theorem states that no consistent axiomatic system capable of expressing basic arithmetic can prove its own consistency?",
+    "options": [
+      "Arrow's impossibility theorem",
+      "Gödel's second incompleteness theorem",
+      "Bayes' theorem",
+      "Fermat's last theorem"
+    ],
+    "correctIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "prompt": "What is the SI derived unit of magnetic flux?",
+    "options": ["Tesla", "Henry", "Weber", "Gauss"],
+    "correctIndex": 2,
+    "difficulty": "hard"
+  },
+  {
+    "prompt": "In HTTP, which status code indicates that the server refuses to brew coffee because it is permanently a teapot?",
+    "options": ["406", "418", "422", "451"],
+    "correctIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "prompt": "Which ancient Mesopotamian legal code is inscribed on a diorite stele and dates to around 1750 BCE?",
+    "options": ["Code of Ur-Nammu", "Code of Hammurabi", "Twelve Tables", "Edicts of Ashoka"],
+    "correctIndex": 1,
+    "difficulty": "hard"
+  },
+  {
+    "prompt": "Which enzyme separates the two strands of the DNA double helix at the replication fork?",
+    "options": ["DNA ligase", "DNA helicase", "RNA primase", "DNA polymerase"],
+    "correctIndex": 1,
+    "difficulty": "hard"
+  }
+]
