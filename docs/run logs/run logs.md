@@ -9,10 +9,10 @@ One file per issue that went through the factory. Items in [brackets] are for me
 | #2 | Quiz page with one question | Merged, Done | 8% | No |
 | #3 | Question bank (JSON, 15 questions) | Merged, Done | part of 14% (with #12) | Yes, once |
 | #7 | High score on start screen | First attempt abandoned, redo planned | about 6% | Wrong branch name |
-| #12 | Multiple categories | Done [confirm merged] | part of 14% (with #3) | Rules given in chat |
-| #14 | Points per difficulty | Built [confirm merged] | 4% | No |
-| #16 | Colours and design | Built [confirm merged] | part of 12% (with #17) | Yes, colours redone in chat |
-| #17 | Sports category | Built [confirm merged] | part of 12% (with #16) | No |
+| #12 | Multiple categories | Merged, Done | part of 14% (with #3) | Rules given in chat |
+| #14 | Points per difficulty | Merged, Done | 4% | No |
+| #16 | Colours and design | Merged, Done | part of 12% (with #17) | Yes, colours redone in chat |
+| #17 | Sports category | Merged, Done | part of 12% (with #16) | No |
 
 ## Quota log (weekly limit, left after each step)
 
@@ -39,4 +39,4 @@ Tight specs with objective criteria were cheapest (#14, 4%). Whole-app rewrites,
 - **Agent answers open questions itself:** it chose defaults for unclassified difficulty and for categories with fewer than 15 questions instead of asking.
 - **Scope overlap:** the agent built features from other issues (score, results, start screen, best scores). Task boundaries need to be stated in the issue itself.
 - **Branching:** agents sometimes branch from the previous issue branch (issue-14 from issue-12). I check the PR "Files changed" tab before merging.
-- **Running mode:** workflows were run manually, step by step, to control the pace and save quota. [Add if I publish them for the demo.]
+- **Running mode:** workflows were run manually for testing the process, step by step, to control the pace and save quota. After, I published all 3 workflows and had them on a schedule trigger every 2 minutes.
