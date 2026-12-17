@@ -1,5 +1,5 @@
 {
-  "name": "01 Refine task",
+  "name": "01-Refine-task",
   "nodes": [
     {
       "parameters": {},
@@ -31,6 +31,7 @@
         },
         "limit": 1,
         "getRepositoryIssuesFilters": {
+          "creator": "filip-jacobsen",
           "labels": "Ideas",
           "state": "open"
         }
@@ -321,7 +322,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "9ea2a522-217f-42f5-a292-67f7dcea1655",
+  "versionId": "d2d43eed-4f19-479f-a5f3-7398329d2465",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "85a7bd7e1a51927a994630f57ef3a0cb602a5b236b5537edd871c8715309e507"

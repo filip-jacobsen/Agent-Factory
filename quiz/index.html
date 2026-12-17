@@ -7,13 +7,23 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="quiz-card" aria-labelledby="question-text">
-      <p class="quiz-eyebrow">Knowledge Check</p>
-      <h1 id="question-text" class="question"></h1>
+    <main class="quiz-card">
+      <section id="start-screen" aria-labelledby="start-title">
+        <p class="quiz-eyebrow">Knowledge Check</p>
+        <h1 id="start-title" class="question">Ready to test your knowledge?</h1>
+        <p id="high-score" class="high-score">High Score: 0</p>
+        <button id="start-btn" type="button" class="primary-btn">Start Quiz</button>
+      </section>
 
-      <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
+      <section id="quiz-screen" aria-labelledby="question-text" hidden>
+        <p class="quiz-eyebrow">Knowledge Check</p>
+        <h1 id="question-text" class="question"></h1>
 
-      <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="answers" class="answers" role="group" aria-label="Answer choices"></div>
+
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="play-again-btn" type="button" class="primary-btn" hidden>Play Again</button>
+      </section>
     </main>
 
     <script src="app.js" defer></script>
