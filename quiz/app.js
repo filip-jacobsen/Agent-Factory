@@ -1,7 +1,11 @@
 const OPTION_LABELS = ["A", "B", "C", "D"];
+const DIFFICULTY_ORDER = ["easy", "medium", "hard"];
+const QUESTIONS_PER_TIER = 5;
 
 const statusScreenEl = document.getElementById("status-screen");
 const statusMessageEl = document.getElementById("status-message");
+const categoryScreenEl = document.getElementById("category-screen");
+const categoryListEl = document.getElementById("category-list");
 const quizScreenEl = document.getElementById("quiz-screen");
 const resultsScreenEl = document.getElementById("results-screen");
 const progressTextEl = document.getElementById("progress-text");
@@ -10,19 +14,84 @@ const questionEl = document.getElementById("question-text");
 const answersEl = document.getElementById("answers");
 const feedbackEl = document.getElementById("feedback");
 const nextBtn = document.getElementById("next-btn");
+const resultsTitleEl = document.getElementById("results-title");
 const finalScoreEl = document.getElementById("final-score");
+const categoryBestEl = document.getElementById("category-best");
 const restartBtn = document.getElementById("restart-btn");
+const categoriesBtn = document.getElementById("categories-btn");
 
-let questions = [];
+let categoriesData = {};
+const categoryScores = {};
+let activeCategory = "";
+let activeQuestions = [];
 let currentIndex = 0;
 let score = 0;
 let hasAnswered = false;
 
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function selectQuestionsForCategory(pool) {
+  return DIFFICULTY_ORDER.flatMap((tier) => {
+    const tierQuestions = pool.filter((question) => question.difficulty === tier);
+    return shuffle(tierQuestions).slice(0, QUESTIONS_PER_TIER);
+  });
+}
+
+function formatCategoryScore(categoryName) {
+  const record = categoryScores[categoryName];
+  if (!record) {
+    return "Not played";
+  }
+  return `Best: ${record.best}/${record.total}`;
+}
+
+function renderCategories() {
+  categoryListEl.replaceChildren();
+
+  Object.keys(categoriesData).forEach((categoryName) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "category-btn";
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "category-name";
+    nameEl.textContent = categoryName;
+
+    const scoreEl = document.createElement("span");
+    scoreEl.className = "category-score";
+    scoreEl.textContent = formatCategoryScore(categoryName);
+
+    button.append(nameEl, scoreEl);
+    button.addEventListener("click", () => startCategory(categoryName));
+    categoryListEl.appendChild(button);
+  });
+}
+
+function startCategory(categoryName) {
+  const pool = categoriesData[categoryName] || [];
+  activeCategory = categoryName;
+  activeQuestions = selectQuestionsForCategory(pool);
+  currentIndex = 0;
+  score = 0;
+
+  categoryScreenEl.hidden = true;
+  resultsScreenEl.hidden = true;
+  quizScreenEl.hidden = false;
+  renderQuestion();
+}
+
 function renderQuestion() {
-  const currentQuestion = questions[currentIndex];
+  const currentQuestion = activeQuestions[currentIndex];
   hasAnswered = false;
 
-  progressTextEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+  progressTextEl.textContent = `${activeCategory} · Question ${currentIndex + 1} of ${activeQuestions.length}`;
   scoreTextEl.textContent = `Score: ${score}`;
   questionEl.textContent = currentQuestion.prompt;
 
@@ -31,7 +100,7 @@ function renderQuestion() {
   feedbackEl.className = "feedback";
   nextBtn.hidden = true;
   nextBtn.textContent =
-    currentIndex === questions.length - 1 ? "See Results" : "Next Question";
+    currentIndex === activeQuestions.length - 1 ? "See Results" : "Next Question";
 
   currentQuestion.options.forEach((optionText, index) => {
     const button = document.createElement("button");
@@ -59,7 +128,7 @@ function handleAnswer(selectedIndex) {
   }
   hasAnswered = true;
 
-  const currentQuestion = questions[currentIndex];
+  const currentQuestion = activeQuestions[currentIndex];
   const buttons = answersEl.querySelectorAll(".answer-btn");
   buttons.forEach((button) => {
     button.disabled = true;
@@ -86,13 +155,23 @@ function handleAnswer(selectedIndex) {
 }
 
 function showResults() {
+  const previousBest = categoryScores[activeCategory]?.best ?? 0;
+  const best = Math.max(previousBest, score);
+  categoryScores[activeCategory] = {
+    best,
+    last: score,
+    total: activeQuestions.length,
+  };
+
   quizScreenEl.hidden = true;
   resultsScreenEl.hidden = false;
-  finalScoreEl.textContent = `You scored ${score} out of ${questions.length}.`;
+  resultsTitleEl.textContent = `${activeCategory} Results`;
+  finalScoreEl.textContent = `You scored ${score} out of ${activeQuestions.length}.`;
+  categoryBestEl.textContent = `Best score for ${activeCategory}: ${best} / ${activeQuestions.length}`;
 }
 
 function handleNext() {
-  if (currentIndex < questions.length - 1) {
+  if (currentIndex < activeQuestions.length - 1) {
     currentIndex += 1;
     renderQuestion();
   } else {
@@ -100,12 +179,11 @@ function handleNext() {
   }
 }
 
-function restartQuiz() {
-  currentIndex = 0;
-  score = 0;
+function showCategories() {
   resultsScreenEl.hidden = true;
-  quizScreenEl.hidden = false;
-  renderQuestion();
+  quizScreenEl.hidden = true;
+  renderCategories();
+  categoryScreenEl.hidden = false;
 }
 
 async function loadQuestions() {
@@ -116,14 +194,15 @@ async function loadQuestions() {
     }
 
     const data = await response.json();
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("questions.json must contain a non-empty array.");
+    const categoryNames = Object.keys(data);
+    if (!data || typeof data !== "object" || Array.isArray(data) || categoryNames.length === 0) {
+      throw new Error("questions.json must be an object keyed by category name.");
     }
 
-    questions = data;
+    categoriesData = data;
     statusScreenEl.hidden = true;
-    quizScreenEl.hidden = false;
-    renderQuestion();
+    renderCategories();
+    categoryScreenEl.hidden = false;
   } catch (error) {
     statusMessageEl.textContent =
       "Could not load questions.json. Serve the quiz/ folder over HTTP (for example: python -m http.server) and reload.";
@@ -132,5 +211,6 @@ async function loadQuestions() {
 }
 
 nextBtn.addEventListener("click", handleNext);
-restartBtn.addEventListener("click", restartQuiz);
+restartBtn.addEventListener("click", () => startCategory(activeCategory));
+categoriesBtn.addEventListener("click", showCategories);
 loadQuestions();

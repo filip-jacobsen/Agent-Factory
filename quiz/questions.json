@@ -1,97 +1,390 @@
-[
-  {
-    "prompt": "Which planet in our solar system is known as the Red Planet?",
-    "options": ["Venus", "Mars", "Jupiter", "Saturn"],
-    "correctIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "prompt": "What is the capital city of Japan?",
-    "options": ["Kyoto", "Osaka", "Tokyo", "Sapporo"],
-    "correctIndex": 2,
-    "difficulty": "easy"
-  },
-  {
-    "prompt": "Which chemical element has the symbol 'O'?",
-    "options": ["Gold", "Osmium", "Oxygen", "Oganesson"],
-    "correctIndex": 2,
-    "difficulty": "easy"
-  },
-  {
-    "prompt": "Which ocean is the largest on Earth?",
-    "options": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
-    "correctIndex": 3,
-    "difficulty": "easy"
-  },
-  {
-    "prompt": "How many sides does a hexagon have?",
-    "options": ["5", "6", "7", "8"],
-    "correctIndex": 1,
-    "difficulty": "easy"
-  },
-  {
-    "prompt": "Which element has the atomic number 79?",
-    "options": ["Silver", "Gold", "Mercury", "Platinum"],
-    "correctIndex": 1,
-    "difficulty": "medium"
-  },
-  {
-    "prompt": "Which strait separates Europe from Africa at its narrowest point?",
-    "options": ["Bering Strait", "Strait of Hormuz", "Strait of Gibraltar", "Strait of Malacca"],
-    "correctIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
-    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
-    "correctIndex": 1,
-    "difficulty": "medium"
-  },
-  {
-    "prompt": "Who wrote the 1949 dystopian novel 'Nineteen Eighty-Four'?",
-    "options": ["Aldous Huxley", "Ray Bradbury", "George Orwell", "H. G. Wells"],
-    "correctIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "prompt": "Which organelle is primarily responsible for producing ATP in eukaryotic cells?",
-    "options": ["Ribosome", "Golgi apparatus", "Mitochondrion", "Lysosome"],
-    "correctIndex": 2,
-    "difficulty": "medium"
-  },
-  {
-    "prompt": "Which theorem states that no consistent axiomatic system capable of expressing basic arithmetic can prove its own consistency?",
-    "options": [
-      "Arrow's impossibility theorem",
-      "Gödel's second incompleteness theorem",
-      "Bayes' theorem",
-      "Fermat's last theorem"
-    ],
-    "correctIndex": 1,
-    "difficulty": "hard"
-  },
-  {
-    "prompt": "What is the SI derived unit of magnetic flux?",
-    "options": ["Tesla", "Henry", "Weber", "Gauss"],
-    "correctIndex": 2,
-    "difficulty": "hard"
-  },
-  {
-    "prompt": "In HTTP, which status code indicates that the server refuses to brew coffee because it is permanently a teapot?",
-    "options": ["406", "418", "422", "451"],
-    "correctIndex": 1,
-    "difficulty": "hard"
-  },
-  {
-    "prompt": "Which ancient Mesopotamian legal code is inscribed on a diorite stele and dates to around 1750 BCE?",
-    "options": ["Code of Ur-Nammu", "Code of Hammurabi", "Twelve Tables", "Edicts of Ashoka"],
-    "correctIndex": 1,
-    "difficulty": "hard"
-  },
-  {
-    "prompt": "Which enzyme separates the two strands of the DNA double helix at the replication fork?",
-    "options": ["DNA ligase", "DNA helicase", "RNA primase", "DNA polymerase"],
-    "correctIndex": 1,
-    "difficulty": "hard"
-  }
-]
+{
+  "Science": [
+    {
+      "prompt": "Which planet in our solar system is known as the Red Planet?",
+      "options": ["Venus", "Mars", "Jupiter", "Saturn"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which chemical element has the symbol 'O'?",
+      "options": ["Gold", "Osmium", "Oxygen", "Oganesson"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "What is the boiling point of water at standard sea-level pressure?",
+      "options": ["90°C", "100°C", "110°C", "120°C"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "What is the largest mammal in the world?",
+      "options": ["African Elephant", "Blue Whale", "Giraffe", "Hippopotamus"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which gas do plants primarily absorb from the atmosphere for photosynthesis?",
+      "options": ["Nitrogen", "Oxygen", "Carbon dioxide", "Hydrogen"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which element has the atomic number 79?",
+      "options": ["Silver", "Gold", "Mercury", "Platinum"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which organelle is primarily responsible for producing ATP in eukaryotic cells?",
+      "options": ["Ribosome", "Golgi apparatus", "Mitochondrion", "Lysosome"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "What is the pH value of pure neutral water at 25°C?",
+      "options": ["5", "7", "9", "14"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which blood type is known as the universal red-cell donor?",
+      "options": ["AB positive", "O negative", "A positive", "B negative"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which subatomic particle carries a negative electric charge?",
+      "options": ["Proton", "Neutron", "Electron", "Positron"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "What is the SI derived unit of magnetic flux?",
+      "options": ["Tesla", "Henry", "Weber", "Gauss"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which enzyme separates the two strands of the DNA double helix at the replication fork?",
+      "options": ["DNA ligase", "DNA helicase", "RNA primase", "DNA polymerase"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which law relates the entropy of a system to the number of microstates (S = k_B ln W)?",
+      "options": ["Boltzmann's entropy formula", "Boyle's law", "Stefan-Boltzmann law", "Raoult's law"],
+      "correctIndex": 0,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "What is the approximate Schwarzschild radius of a black hole with the mass of the Sun?",
+      "options": ["3 meters", "3 kilometers", "300 kilometers", "3,000 kilometers"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which particle mediates the strong nuclear force between quarks?",
+      "options": ["Photon", "W boson", "Gluon", "Graviton"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    }
+  ],
+  "History": [
+    {
+      "prompt": "In which year did humans first land on the Moon?",
+      "options": ["1965", "1969", "1972", "1975"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which ancient civilization built the pyramids of Giza?",
+      "options": ["Roman", "Greek", "Egyptian", "Mayan"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Who was the first President of the United States?",
+      "options": ["Thomas Jefferson", "George Washington", "John Adams", "Abraham Lincoln"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Who painted the Mona Lisa?",
+      "options": ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which ship famously sank on its maiden voyage in April 1912?",
+      "options": ["RMS Lusitania", "RMS Titanic", "HMHS Britannic", "SS Andrea Doria"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "In which year did the Berlin Wall fall?",
+      "options": ["1985", "1989", "1991", "1993"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which empire was ruled by Mansa Musa in the 14th century?",
+      "options": ["Songhai Empire", "Mali Empire", "Ghana Empire", "Axumite Empire"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which document was signed by King John of England in 1215?",
+      "options": ["Bill of Rights", "Magna Carta", "Treaty of Verdun", "Domesday Book"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which city served as the capital of the Byzantine Empire?",
+      "options": ["Athens", "Alexandria", "Constantinople", "Antioch"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Who invented the movable-type printing press in Europe around 1440?",
+      "options": ["Johannes Gutenberg", "Galileo Galilei", "Martin Luther", "Nicolaus Copernicus"],
+      "correctIndex": 0,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which ancient Mesopotamian legal code is inscribed on a diorite stele and dates to around 1750 BCE?",
+      "options": ["Code of Ur-Nammu", "Code of Hammurabi", "Twelve Tables", "Edicts of Ashoka"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which 1648 treaties ended the Thirty Years' War in the Holy Roman Empire?",
+      "options": ["Treaty of Utrecht", "Peace of Westphalia", "Treaty of Tordesillas", "Peace of Augsburg"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Who was the first female pharaoh to rule Egypt as a full king in her own right for an extended reign during the 18th Dynasty?",
+      "options": ["Cleopatra VII", "Nefertiti", "Hatshepsut", "Sobekneferu"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "In which battle of 480 BCE did a Greek fleet decisively defeat the Persian navy?",
+      "options": ["Battle of Marathon", "Battle of Salamis", "Battle of Plataea", "Battle of Thermopylae"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which 1494 treaty divided newly discovered lands outside Europe between Portugal and Spain?",
+      "options": ["Treaty of Zaragoza", "Treaty of Tordesillas", "Treaty of Alcáçovas", "Treaty of Madrid"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    }
+  ],
+  "Geography": [
+    {
+      "prompt": "What is the capital city of Japan?",
+      "options": ["Kyoto", "Osaka", "Tokyo", "Sapporo"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which ocean is the largest on Earth?",
+      "options": ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+      "correctIndex": 3,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "How many continents are there on Earth?",
+      "options": ["5", "6", "7", "8"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which country is both a continent and a nation?",
+      "options": ["Brazil", "Australia", "Canada", "India"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which river flows through Cairo, Egypt?",
+      "options": ["Amazon", "Danube", "Nile", "Tigris"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which strait separates Europe from Africa at its narrowest point?",
+      "options": ["Bering Strait", "Strait of Hormuz", "Strait of Gibraltar", "Strait of Malacca"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "What is the capital city of Canada?",
+      "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which mountain range forms a natural border between France and Spain?",
+      "options": ["Alps", "Pyrenees", "Apennines", "Carpathians"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which African country is completely surrounded by South Africa?",
+      "options": ["Eswatini", "Lesotho", "Botswana", "Malawi"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which sea has no coastlines and is bounded only by ocean currents?",
+      "options": ["Red Sea", "Sargasso Sea", "Adriatic Sea", "Tasman Sea"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "What is the deepest known point in Earth's oceans?",
+      "options": ["Puerto Rico Trench", "Java Trench", "Challenger Deep", "Tonga Trench"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which landlocked country in South America has two constitutional/administrative capitals, Sucre and La Paz?",
+      "options": ["Paraguay", "Bolivia", "Ecuador", "Uruguay"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which island is divided between three countries: Brunei, Indonesia, and Malaysia?",
+      "options": ["Sumatra", "Java", "Borneo", "Sulawesi"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "What is the name of the deepest freshwater lake in the world, located in Siberia?",
+      "options": ["Lake Tanganyika", "Lake Baikal", "Lake Superior", "Lake Victoria"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which country has the most natural lakes in the world?",
+      "options": ["Finland", "Russia", "Canada", "United States"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    }
+  ],
+  "Technology": [
+    {
+      "prompt": "Which programming language runs natively in web browsers alongside HTML and CSS?",
+      "options": ["Python", "JavaScript", "C++", "Ruby"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "What does 'CPU' stand for?",
+      "options": [
+        "Central Processing Unit",
+        "Computer Personal Unit",
+        "Core Program Utility",
+        "Central Power Unit"
+      ],
+      "correctIndex": 0,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "What does 'HTTP' stand for?",
+      "options": [
+        "HyperText Transfer Protocol",
+        "High Transmission Text Process",
+        "Hyperlink Terminal Transport Path",
+        "Host Transfer Text Protocol"
+      ],
+      "correctIndex": 0,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "How many bits are in one byte?",
+      "options": ["4", "8", "16", "32"],
+      "correctIndex": 1,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "Which company developed the TypeScript programming language?",
+      "options": ["Google", "Meta", "Microsoft", "Apple"],
+      "correctIndex": 2,
+      "difficulty": "easy"
+    },
+    {
+      "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which port number is the default for HTTPS traffic?",
+      "options": ["22", "80", "443", "8080"],
+      "correctIndex": 2,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "In Git, which command creates a new branch and switches to it immediately?",
+      "options": ["git branch -n", "git checkout -b", "git merge -b", "git init -b"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "Which data structure operates on a Last-In, First-Out (LIFO) principle?",
+      "options": ["Queue", "Stack", "Linked List", "Hash Table"],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "What does 'DNS' stand for in networking?",
+      "options": [
+        "Data Network Service",
+        "Domain Name System",
+        "Digital Node Server",
+        "Dynamic Naming Standard"
+      ],
+      "correctIndex": 1,
+      "difficulty": "medium"
+    },
+    {
+      "prompt": "In HTTP, which status code indicates that the server refuses to brew coffee because it is permanently a teapot?",
+      "options": ["406", "418", "422", "451"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which theorem states that no consistent axiomatic system capable of expressing basic arithmetic can prove its own consistency?",
+      "options": [
+        "Arrow's impossibility theorem",
+        "Gödel's second incompleteness theorem",
+        "CAP theorem",
+        "Rice's theorem"
+      ],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "In distributed systems, what does the 'P' in the CAP theorem stand for?",
+      "options": ["Persistence", "Partition tolerance", "Performance", "Parallelism"],
+      "correctIndex": 1,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "Which cryptographic hash function produces a 256-bit digest and belongs to the SHA-2 family?",
+      "options": ["MD5", "SHA-1", "SHA-256", "RIPEMD-160"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    },
+    {
+      "prompt": "In relational databases, which isolation level prevents dirty reads and non-repeatable reads, but may still allow phantom reads in standard SQL?",
+      "options": ["Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"],
+      "correctIndex": 2,
+      "difficulty": "hard"
+    }
+  ]
+}
