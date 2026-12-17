@@ -1,43 +1,83 @@
-# Run logs
- 
-One file per issue that went through the factory. Items in [brackets] are for me to confirm or fill in.
- 
-## Overview
- 
-| Issue | Task | Outcome | Quota used | Sent back / stepped in |
-|---|---|---|---|---|
-| #2 | Quiz page with one question | Merged, Done | 8% | No |
-| #3 | Question bank (JSON, 15 questions) | Merged, Done | part of 14% (with #12) | Yes, once |
-| #7 | High score on start screen | First attempt abandoned, redo planned | about 6% | Wrong branch name |
-| #12 | Multiple categories | Done [confirm merged] | part of 14% (with #3) | Rules given in chat |
-| #14 | Points per difficulty | Built [confirm merged] | 4% | No |
-| #16 | Colours and design | Built [confirm merged] | part of 12% (with #17) | Yes, colours redone in chat |
-| #17 | Sports category | Built [confirm merged] | part of 12% (with #16) | No |
- 
-## Quota log (weekly limit, left after each step)
- 
-| After | Left | Used |
+# Agent Factory
+
+A small software factory built with n8n, GitHub Issues and a coding agent. A rough idea becomes a reviewed pull request, and a human approves every important step.
+
+**Level reached:** Basic A (manual factory). The coding agent is started by hand with the approved spec. There is no runner yet.
+
+## How a task moves
+
+Each task is a GitHub issue, and its label is its state.
+
+| Label | Set by | What happens |
 |---|---|---|
-| Start | 100% | |
-| #2 | 92% | 8% |
-| #7 (abandoned) | 86% | 6% |
-| #3 and #12 | 72% | 14% |
-| #14 | 68% | 4% |
-| #16 and #17 | 56% | 12% |
- 
-Total about 44% for six finished tasks and one abandoned attempt, roughly 6% per task.
-Tight specs with objective criteria were cheapest (#14, 4%). Whole-app rewrites, subjective criteria and send-backs cost more.
- 
-## Factory-level findings
- 
-- **Local model:** one llama3.2 refinement call ran for over 28 minutes (CPU at 600%) and I stopped it. After restarting the Ollama container, the same step took about 35 seconds. I kept llama3.2.
-- **Spec quality:** the refinement step follows the template headings, but it invents criteria (a "Create Question" button, "correct answer highlighted") and sometimes copies text from the prompt's example. Reading every spec before approving is what catches this.
-- **Workflow 1 picked the wrong issue:** GitHub lists newest first, so Limit 1 took #7 instead of the oldest. Fixed with Sort by created, ascending (also in workflow 2).
-- **Branch name links PR to issue:** workflow 3 reads the issue number from the branch name (issue-N). A wrong branch name relabelled the wrong issue (see #7).
-- **Workflow 3 details:** the label was typed "your QA" instead of "Your QA" (fixed). The open-PR path relabels every run, so sending a task back to Approved would be overwritten. The closed path re-checks the last 5 closed PRs every run. A last step now sets the label Done and closes the issue.
-- **Agent self-checks are weak:** every run only passed a syntax check (node --check) and the agent could not run a browser. I did the real testing each time.
-- **Agent answers open questions itself:** it chose defaults for unclassified difficulty and for categories with fewer than 15 questions instead of asking.
-- **Scope overlap:** the agent built features from other issues (score, results, start screen, best scores). Task boundaries need to be stated in the issue itself.
-- **Branching:** agents sometimes branch from the previous issue branch (issue-14 from issue-12). I check the PR "Files changed" tab before merging.
-- **Running mode:** workflows were run manually, step by step, to control the pace and save quota. However as the process began to work more smoothly, all 3 N8N workflows were published and thereby running on schedule triggers, each 2 minutes it would activate the workflow, so far its run 68 times, with no failures.
- 
+| Ideas | me | I write a rough task |
+| Refining | n8n (workflow 1) | The AI step rewrites it using the spec template |
+| Ready for approval | n8n (workflow 1) | The spec is posted as a comment, and I read it |
+| Approved | **only me** | I accept the spec |
+| Building | n8n (workflow 2) | I start the coding agent by hand on branch `issue-N` |
+| Your QA | n8n (workflow 3) | A pull request is open, and I review and test it |
+| Done | n8n (workflow 3) | The PR is merged, and the issue is closed |
+
+The AI advises and never approves. Merging is always my decision.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  You([Me]) -->|write issue, approve spec, merge PR| GH[(GitHub: issues, labels, PRs)]
+  N8N[n8n: 3 workflows] <-->|poll issues, set labels, post comments| GH
+  N8N -->|rough task + prompt| AI[AI step: llama3.2 via Ollama]
+  AI -->|specification| N8N
+  You -->|start by hand with the spec| Agent[Coding agent: Gemini in VS Code]
+  Agent -->|branch issue-N + pull request| GH
+```
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `n8n/` | The three workflows as JSON (import in n8n with Import from file) |
+| `prompts/refine.md` | The system prompt of the AI step |
+| `docs/spec-template.md` | The specification template |
+| `docs/run-logs/` | One log per task: what happened, questions, send-backs, quota |
+| `quiz/` | What the factory builds (a trivia quiz in plain HTML, CSS and JavaScript) |
+
+## The workflows
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `01-refine.json` | Schedule | Takes the oldest `Ideas` issue, sets `Refining`, asks the AI for a spec, posts it as a comment, sets `Ready for approval` |
+| `02-start-task.json` | Schedule | Takes the oldest `Approved` issue written by me, sets `Building` |
+| `03-track-pull-requests.json` | Schedule | Open PR: sets `Your QA`. Merged PR: sets `Done` and closes the issue. The issue is found from the branch name `issue-N`. |
+all 3 workflows were ran manually to begin with, to test each workflows process in a controlled environment, after a few mishaps, everything started running smooth and I was able to add a schedule trigger to each workflow, automating the process.
+
+## Tasks run through the factory
+
+| Issue | Task | Pull request | Outcome |
+|---|---|---|---|
+| #2 | Quiz page with one question | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/8) | Merged |
+| #3 | Question bank in JSON | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/11) | Merged after one send-back |
+| #7 | Keep track of highscore | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/10) | Merged after one send-back |
+| #12 | Categories | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/13) | Merged |
+| #14 | Points per difficulty | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/15) | Merged |
+| #16 | Colours and design | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/18) | Merged after one send-back |
+| #17 | Sports category | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/19) | Merged |
+
+#7 (high score) was abandoned after a wrong branch name. See `docs/run-logs/`.
+
+## Control and safety
+
+- The agent works only on its own branch `issue-N`, and never on `main`.
+- It builds only from a spec I approved.
+- Only I set `Approved` and only I merge.
+- The workflows only use issues I created (creator filter).
+- The GitHub token is fine-grained, limited to this one repository, and no tokens are committed.
+- Limit: in Basic A the agent runs on my machine with my rights.
+
+## Known limits
+
+- No runner, so the agent is started by hand.
+- Workflow 2 does not check that nothing else is already `Building`.
+- Workflow 3 relabels an open PR on every run, so sending a task back needs care.
+- The agent checks only syntax and cannot test in a browser, so I test every result.
+- The AI step sometimes invents criteria, so I read every spec before approving.
