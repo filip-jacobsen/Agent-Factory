@@ -63,7 +63,7 @@ all 3 workflows were ran manually to begin with, to test each workflows process 
 | #16 | Colours and design | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/18) | Merged after one send-back |
 | #17 | Sports category | [link](https://github.com/filip-jacobsen/Agent-Factory/pull/19) | Merged |
 
-#7 (high score) was abandoned after a wrong branch name. See `docs/run-logs/`.
+#3 was abandoned at first after a wrong branch name. See `docs/run-logs/`.
 
 ## Control and safety
 
